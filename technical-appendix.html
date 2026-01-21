@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>STEPS Technical Appendix and User Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.55;
+      color: #111827;
+      background-color: #F9FAFB;
+    }
+    h1, h2, h3, h4 {
+      color: #1D4F91;
+      margin-top: 1.6em;
+      margin-bottom: 0.4em;
+    }
+    h1 {
+      font-size: 1.9rem;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 1.4rem;
+    }
+    h3 {
+      font-size: 1.2rem;
+    }
+    p {
+      margin: 0.3em 0 0.6em 0;
+    }
+    strong {
+      font-weight: 600;
+    }
+    .muted {
+      color: #6B7280;
+    }
+    ul, ol {
+      margin: 0.2em 0 0.8em 1.4em;
+    }
+    li {
+      margin: 0.15em 0;
+    }
+    .card {
+      background-color: #FFFFFF;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+    .tagline {
+      font-size: 0.95rem;
+      color: #4B5563;
+      margin-top: 0.2em;
+    }
+    .callout {
+      border-left: 4px solid #1D4F91;
+      background-color: #EFF6FF;
+      padding: 10px 12px;
+      margin: 12px 0;
+      border-radius: 4px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0.6em 0 1.0em 0;
+      background-color: #FFFFFF;
+    }
+    th, td {
+      border: 1px solid #E5E7EB;
+      padding: 6px 8px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background-color: #F3F4F6;
+      font-weight: 600;
+    }
+    code {
+      font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.85rem;
+      background-color: #F3F4F6;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    @media (max-width: 720px) {
+      body {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>STEPS decision aid – User guide for FETP teams</h1>
+  <p class="tagline">
+    This guide explains, in plain language, how to use the STEPS tool to build and compare training plans
+    for Field Epidemiology Training Programmes (FETP). It is written for programme managers, technical
+    officers and other non‑modellers who need to use the tool to support decisions.
+  </p>
+
+  <div class="card callout">
+    <p><strong>Key idea.</strong> STEPS helps you compare “business‑as‑usual” training against alternative
+    scale‑up plans. You enter basic information on training cohorts, costs and capacity. The tool then
+    calculates graduates, budget requirements and estimated epidemiological benefits for each plan so you
+    can have an informed discussion with decision‑makers.</p>
+  </div>
+
+  <h2>1. Overview of the STEPS workflow</h2>
+  <div class="card">
+    <p>STEPS is organised into several tabs. In a typical country discussion you will move through them in
+    this order:</p>
+    <ol>
+      <li><strong>Settings:</strong> confirm value‑for‑money assumptions and how epidemiological benefits are valued.</li>
+      <li><strong>Configuration:</strong> describe one specific training configuration (for example “current plan” or “Option 1”).</li>
+      <li><strong>Results:</strong> review graduates, costs and benefits for that configuration.</li>
+      <li><strong>Planner:</strong> define your baseline (business‑as‑usual) and generate scale‑up pathways.</li>
+      <li><strong>National simulation:</strong> compare baseline and scenarios side‑by‑side for key indicators.</li>
+      <li><strong>Saved scenarios:</strong> keep a library of scenarios, shortlist the best options and export tables/briefs.</li>
+      <li><strong>Copilot:</strong> copy ready‑made prompts that explain the plan and ask AI tools to draft a policy note.</li>
+    </ol>
+    <p>All tabs use the same underlying numbers, so updating information in one place will automatically
+    update the others.</p>
+  </div>
+
+  <h2>2. Settings tab – value‑for‑money assumptions</h2>
+  <div class="card">
+    <p>The <strong>Settings</strong> tab captures country‑specific assumptions that sit in the background of all
+    calculations.</p>
+    <ul>
+      <li><strong>Planning horizon:</strong> number of years over which the model follows cohorts and counts graduates.</li>
+      <li><strong>Discount rate:</strong> annual rate used to convert future costs and benefits into today’s values.</li>
+      <li><strong>Outbreak value and frequency:</strong> how much value (in INR) is created when trained field epidemiologists help detect and control outbreaks, and how often an average trainee contributes to such events.</li>
+      <li><strong>Benefit capture share:</strong> what share of that epidemiological value can reasonably be attributed to the FETP.</li>
+    </ul>
+    <p>For most users, the starting values will be pre‑filled. You can adjust them during the workshop
+    if country experts have better information. Any changes here will be reflected in the <em>Results</em>
+    and <em>National simulation</em> tabs.</p>
+  </div>
+
+  <h2>3. Configuration tab – describing one training option</h2>
+  <div class="card">
+    <p>In the <strong>Configuration</strong> tab you describe one option at a time. This could be the
+    current plan, an expansion plan, or one of the pathways suggested by the Planner.</p>
+    <p>Key fields include:</p>
+    <ul>
+      <li><strong>Tier:</strong> Frontline, Intermediate or Advanced, or a portfolio that combines tiers.</li>
+      <li><strong>Cohorts and trainees:</strong> number of cohorts over the planning horizon and trainees per cohort.</li>
+      <li><strong>Cost per trainee per month:</strong> direct training cost (tuition, materials, travel etc.).</li>
+      <li><strong>Career incentives, mentorship intensity, delivery mode and expected response time:</strong>
+      these elements come from the preference study and influence the probability that decision‑makers
+      will endorse the configuration.</li>
+    </ul>
+    <p>After entering or adjusting the values, click <strong>Apply / configure scenario</strong>. The tool will
+    calculate graduates, costs and benefits for this configuration and display them in the <em>Results</em>
+    tab. You can then optionally save the scenario to the library in the <em>Saved scenarios</em> tab.</p>
+  </div>
+
+  <h2>4. Results tab – what one configuration delivers</h2>
+  <div class="card">
+    <p>The <strong>Results</strong> tab summarises what the currently configured option delivers in terms of
+    training outputs and economic outcomes.</p>
+    <ul>
+      <li><strong>Graduates:</strong> total graduates over the planning horizon, plus a breakdown by tier.</li>
+      <li><strong>Costs:</strong> direct training costs, opportunity costs (if included) and national totals.</li>
+      <li><strong>Benefits:</strong> epidemiological benefits expressed in monetary terms, based on the Settings tab.</li>
+      <li><strong>Value for money:</strong> net benefit (benefit minus cost) and the benefit–cost ratio.</li>
+      <li><strong>Endorsement and opt‑out rates:</strong> the estimated percentage of decision‑makers who would support this package, based on the stated‑preference model.</li>
+    </ul>
+    <p>Use this tab when explaining a single option to stakeholders before you start comparing multiple
+    options side‑by‑side.</p>
+  </div>
+
+  <h2>5. Planner tab – defining the baseline and generating pathways</h2>
+  <div class="card">
+    <p>The <strong>Planner</strong> tab has two main jobs:</p>
+    <ol>
+      <li>Define a <strong>baseline</strong> (business‑as‑usual) training plan for each tier.</li>
+      <li>Use that baseline to propose three deterministic <strong>pathways</strong> (A, B and C) that could close the gap to the 2030 target.</li>
+    </ol>
+    <h3>5.1 Baseline editor</h3>
+    <p>In the baseline editor you enter, for each tier:</p>
+    <ul>
+      <li>Number of cohorts over the horizon.</li>
+      <li>Trainees per cohort.</li>
+      <li>Cost per trainee per month.</li>
+      <li>Completion rate.</li>
+      <li>Career incentive, mentorship intensity and delivery mode.</li>
+      <li>Endorsement rate (for documentation of the baseline configuration).</li>
+    </ul>
+    <p>After editing the baseline, click <strong>Save baseline</strong>. You can also copy from and to the
+    current configuration, or reset to a simple default. Any change automatically updates the baseline
+    projections and the comparison in the <em>National simulation</em> tab.</p>
+
+    <h3>5.2 Target and gap</h3>
+    <p>At the top right of the Planner you specify the current stock of trained field epidemiologists
+    and the target stock (for example the benchmark of one Intermediate/Advanced graduate per 200,000
+    population). The tool shows the projected stock if you only follow the baseline, and the remaining
+    gap that needs to be closed by additional training.</p>
+
+    <h3>5.3 Generating pathways A, B and C</h3>
+    <p>Click <strong>Generate pathways</strong> to create three deterministic scale‑up options:</p>
+    <ul>
+      <li><strong>Pathway A:</strong> more advanced‑focused scale‑up.</li>
+      <li><strong>Pathway B:</strong> more intermediate‑focused scale‑up.</li>
+      <li><strong>Pathway C:</strong> a balanced mix.</li>
+    </ul>
+    <p>The tool calculates how many cohorts of Intermediate and Advanced training are needed to close the
+    remaining gap, respecting the planning horizon and the number of available training sites. The three
+    pathways are saved into the <strong>Saved scenarios</strong> tab and automatically pinned for easy access.
+    Toast messages in the bottom‑right corner confirm each step (saving baseline, copying between baseline
+    and current configuration, resetting baseline and generating pathways).</p>
+  </div>
+
+  <h2>6. National simulation tab – baseline versus scenario</h2>
+  <div class="card">
+    <p>The <strong>National simulation</strong> tab brings everything together for a national‑level view. It
+    compares the baseline with an active scenario (for example one of the pathways or a custom plan) and
+    shows the incremental effects.</p>
+    <ul>
+      <li><strong>Total graduates (all tiers).</strong></li>
+      <li><strong>Intermediate graduates, Advanced graduates, and their sum.</strong></li>
+      <li><strong>Total cost, epidemiological benefit and net benefit.</strong></li>
+      <li><strong>Benefit–cost ratio and incremental BCR.</strong></li>
+    </ul>
+    <p>The incremental appraisal block answers the question: “If we move from the baseline to this
+    scenario, how many extra graduates do we get, and what are the additional costs and benefits?”
+    As you configure and save new scenarios, the tool can accumulate the effects of multiple tiers and
+    show the combined impact.</p>
+  </div>
+
+  <h2>7. Saved scenarios tab – library of options</h2>
+  <div class="card">
+    <p>Every time you click <strong>Save scenario</strong> from the Results or Configuration tabs, the
+    current configuration is added to the <strong>Saved scenarios</strong> library.</p>
+    <p>For each scenario, the table shows:</p>
+    <ul>
+      <li>Key training inputs (cohorts, trainees, costs, tier mix).</li>
+      <li>Planner‑related parameters such as career incentives, mentorship, delivery mode and response time.</li>
+      <li>Graduates, costs, benefits and value‑for‑money indicators.</li>
+    </ul>
+    <p>You can select scenarios, shortlist them, pin them for the Top‑5 panel, and download:</p>
+    <ul>
+      <li><strong>Top 5 (Excel):</strong> a compact worksheet with the highest‑performing scenarios.</li>
+      <li><strong>Top 5 (PDF):</strong> a simple briefing table for meetings.</li>
+      <li><strong>Full policy brief (PDF):</strong> prepared in the Downloads area.</li>
+      <li><strong>Word policy brief:</strong> a formatted document that you can edit and extend.
+      </li>
+    </ul>
+  </div>
+
+  <h2>8. Copilot tab – prompts for AI‑assisted drafting</h2>
+  <div class="card">
+    <p>The <strong>Copilot</strong> tab provides copy‑and‑paste prompts to use with AI tools (such as
+    Microsoft Copilot or ChatGPT). These prompts describe:</p>
+    <ul>
+      <li>The status quo and gap to the 2030 target.</li>
+      <li>The recommended configuration and alternative pathways.</li>
+      <li>The implementation phases and how the plan scales up capacity over time.</li>
+    </ul>
+    <p>You can paste these prompts together with the exports from the <strong>Saved scenarios</strong> tab
+    and ask the AI to draft a clear, phased 3–5 page policy note.</p>
+  </div>
+
+  <h2>9. Worked example – building a simple plan</h2>
+  <div class="card">
+    <h3>Step 1 – Confirm Settings</h3>
+    <p>Suppose India wants to plan FETP investments over the next 7 years. In the <strong>Settings</strong>
+    tab you would set the planning horizon to 7 years, keep the discount rate at the default (for example
+    3%), and confirm outbreak value and frequency with national experts.</p>
+
+    <h3>Step 2 – Describe the baseline</h3>
+    <p>In the <strong>Planner</strong> tab baseline editor, you enter your current or minimum‑guaranteed
+    training activity for each tier. For instance, you might keep 1 Intermediate and 1 Advanced cohort
+    every 2 years with moderate class sizes and a blended delivery model. Click <strong>Save baseline</strong>
+    to store this parameterisation.</p>
+
+    <h3>Step 3 – Enter the current configuration</h3>
+    <p>In the <strong>Configuration</strong> tab, set up a configuration that mirrors the baseline (for example
+    a single Intermediate tier with the same number of cohorts and trainees). Click <strong>Apply / configure
+    scenario</strong> and then <strong>Save scenario</strong>. This creates an explicit “Baseline scenario”
+    in the library.</p>
+
+    <h3>Step 4 – Generate pathways</h3>
+    <p>Back in the <strong>Planner</strong> tab, enter the current stock of trained field epidemiologists
+    (for example 3,300) and the target stock implied by benchmarks (for example 6,500). Click
+    <strong>Generate pathways</strong>. STEPS will compute three deterministic pathways that together close
+    the gap, respecting capacity constraints.</p>
+
+    <h3>Step 5 – Compare baseline and scenarios</h3>
+    <p>Open the <strong>National simulation</strong> tab. Select the recommended scenario (for example
+    Pathway B) and inspect the incremental appraisal table. The table shows how many additional
+    Intermediate and Advanced graduates you obtain, at what additional cost, and with what incremental
+    benefit and benefit–cost ratio.</p>
+
+    <h3>Step 6 – Export and draft a policy note</h3>
+    <p>From the <strong>Saved scenarios</strong> and exports area you can download:</p>
+    <ul>
+      <li>Top‑5 scenarios in Excel and PDF format.</li>
+      <li>A PDF policy brief.</li>
+      <li>A Word policy brief that can be edited and combined with country‑specific text and graphics.</li>
+    </ul>
+    <p>Finally, open the <strong>Copilot</strong> tab, copy the relevant prompts and paste them together with
+    the exported tables into your AI assistant. Ask it to draft a concise 3–5 page note that explains
+    the phases, costs, benefits and implementation considerations of the recommended pathway.</p>
+  </div>
+
+  <h2>10. Practical tips</h2>
+  <div class="card">
+    <ul>
+      <li>Do not worry about single “perfect” numbers. Focus on whether options look clearly better or worse than the baseline.</li>
+      <li>Use the Planner to explore different horizons (for example to 2030 vs to 2035) and see how that changes pathway design.</li>
+      <li>Capture country‑specific assumptions and caveats in the free‑text notes so they are reflected in exports and AI prompts.</li>
+      <li>Always discuss results with the broader team; STEPS is a support tool, not a substitute for judgement.</li>
+    </ul>
+  </div>
+</body>
+</html>
